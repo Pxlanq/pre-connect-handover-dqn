@@ -1,7 +1,8 @@
-[README.md](https://github.com/user-attachments/files/36384194/README.md)
 # Pre-Connect Handover Management for 5G Networks Using DQN
 
 A Deep Q-Network (DQN) decides, every second, whether a moving user should **stay**, **prepare** the strongest neighbouring cell, or **hand over**. The idea is to prepare the target cell before switching, so the switch itself is short and fewer handovers fail or ping-pong.
+
+**Recorded demo (no install needed):** https://pre-connect-handover-dqn.vercel.app. It replays one recorded run: a synthetic car, model-generated radio values and the trained DQN's decisions. It is not live, and it uses no hardware and no ns-3 data.
 
 ## What is in this repository
 
@@ -13,6 +14,7 @@ A Deep Q-Network (DQN) decides, every second, whether a moving user should **sta
 | `dqn.pt` | Trained weights (network 11 → 64 → 64 → 3, 5,123 parameters) |
 | `ns3/handover-3gnb.cc` | Our ns-3 / 5G-LENA scenario: 3 gNBs, 1 moving UE |
 | `dashboard/` | Web dashboard (Python standard library), firmware for the car and tower ESP32 boards, tests |
+| `web/` | Static recorded demo (the page above). Rebuild with `dashboard/tools/record_demo.py` and `build_static.py` |
 
 The ns-3 and 5G-LENA library code is **not** part of this repository. Only our own scenario file is. To use it, install ns-3.48 and 5G-LENA v5.1 separately and copy `ns3/handover-3gnb.cc` into `ns-3-dev/scratch/`.
 
