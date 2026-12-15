@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5G Handover Console</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#145277"/><stop offset="1" stop-color="#83d0cb"/></linearGradient></defs>
+      <rect width="30" height="30" rx="8" fill="url(#lg)"/><path d="M7 21 15 7l8 14" fill="none" stroke="#04121c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.5 16.5h9" stroke="#04121c" stroke-width="2" stroke-linecap="round"/></svg>
+    <div><h1>Handover console</h1><span>Pre-connect 5G handover with a DQN</span></div>
+  </div>
+  <div class="pills" id="pills" role="status" aria-label="System status"></div>
+  <div class="controls">
+    <div class="seg" id="modeSeg" role="group" aria-label="Mode">
+      <button data-mode="demo" title="Synthetic data, no hardware needed">Demo</button>
+      <button data-mode="live" title="Real ESP32 car data and real LED commands">Live hardware</button>
+    </div>
+    <button class="btn primary" id="btnStart">Start</button>
+    <button class="btn danger" id="btnStop">Stop</button>
+    <button class="btn ghost" id="btnSettings" aria-label="Settings" title="Settings">Settings</button>
+  </div>
+</header>
+<div id="banner" class="banner" hidden></div>
+
+<main>
+  <!-- drive strip: the one big thing -->
+  <section class="hero" aria-label="Drive strip">
+    <div class="readouts">
+      <div class="ro big"><label>Serving cell</label><div class="v" id="ueServ">-</div><div class="sub">target <b id="ueTgt">-</b></div></div>
+      <div class="ro big"><label>Serving signal</label><div class="v num" id="heroRsrp">-</div><div class="sub" id="heroSrc"></div></div>
+      <div class="ro"><label>Handover state</label><div class="v hs" id="ueHo">IDLE</div></div>
+      <div class="ro"><label>Position</label><div class="v num" id="uePos">-</div><div class="sub" id="ueVPos"></div></div>
+      <div class="ro"><label>Speed</label><div class="v num" id="ueSpd">-</div><div class="sub" id="ueVSpd"></div></div>
+      <div class="ro"><label>Handovers</label><div class="v num" id="ueN">0</div><div class="sub" id="ueUnprep"></div></div>
+      <div class="ro"><label>Ping-pong</label><div class="v num" id="uePP">0</div><div class="sub" id="ueRlf"></div></div>
+    </div>
+    <div class="stripwrap"><svg id="strip" viewBox="0 0 1200 330" role="img" aria-label="Signal strength of each cell along the road, with the car position and handovers"></svg></div>
+    <div class="legend" id="stripLegend">
+      <span><i class="ln" style="background:#338ced"></i>BS1</span><span><i class="ln" style="background:#e76624"></i>BS2</span><span><i class="ln" style="background:#00a888"></i>BS3</span>
+      <span><i class="ln" style="background:#eefafa;height:3px"></i>serving</span>
+      <span><i class="ln dash"></i>no-noise path-loss model</span>
+      <span><i class="dia"></i>prepare</span><span><i class="tick"></i>handover</span>
+      <span class="dim" id="ueSrcNote">Position and speed: <span class="tag" id="ueSrc"></span></span>
+    </div>
+    <p class="note" id="ueNote" hidden></p>
+  </section>
+
+  <section class="stage">
+    <div class="viz" aria-label="Network visualisation">
+      <div class="viz-head"><h2>Road view</h2><span id="modeTag" class="tag"></span>
+        <div class="viz-chips"><span class="chip">serving <b id="chipServing">-</b></span><span class="chip">target <b id="chipTarget">-</b></span></div></div>
+      <div class="netscroll"><svg id="net" viewBox="0 0 1000 440" role="img" aria-label="Road with three base stations and a moving car"></svg></div>
+      <div class="legend">
+        <span><i style="background:#3ddc97"></i>Serving</span><span><i style="background:#ffc02e"></i>Target being prepared (blinking)</span>
+        <span><i style="background:#6b8a90"></i>Inactive</span><span><i style="background:#ef6a6a"></i>Radio-link failure</span>
+        <span class="dim">Coverage circles are illustrative.</span>
+      </div>
+    </div>
+    <div class="decide" aria-label="AI decision panel">
+      <h2>Decision <span class="tag" id="aiTag"></span></h2>
+      <div class="pipe" id="pipe"></div>
+      <div class="actrow"><span class="action-badge a0" id="actBadge">-</span><span class="muted" id="aiStatus"></span></div>
+      <div class="kv">
+        <div><label>Predicted target</label><b id="aiTgt">-</b></div>
+        <div><label>Step reward (model)</label><b class="num" id="aiRew">-</b></div>
+        <div><label>Run total (model)</label><b class="num" id="aiCum">-</b></div>
+      </div>
+      <div class="sub-h">Q-values per action <span class="tag" id="qTag"></span></div>
+      <div id="qvals"></div>
+      <div class="explain" id="aiExplain">Waiting for data</div>
+      <details class="sv"><summary>Current state vector (network input)</summary><div id="svec"></div></details>
+      <p class="note" id="aiNote"></p>
+    </div>
+  </section>
+
+  <section class="band" aria-label="Signal measurements">
+    <div class="blabel"><h2>Signal</h2><p>Each chart carries a tag: estimated, simulated or measured. Nothing is shown without one.</p>
+      <div class="ns3box"><span class="tag" id="ns3Tag"></span><p id="ns3Text"></p></div></div>
+    <div class="bbody metrics">
+      <div class="metric" id="m_rsrp"></div>
+      <div class="metric" id="m_rsrq"></div>
+      <div class="metric" id="m_sinr"></div>
+      <div class="metric" id="m_load"></div>
+      <div class="metric" id="m_thr"></div>
+      <div class="metric" id="m_loss"></div>
+      <div class="metric" id="m_int"></div>
+    </div>
+  </section>
+
+  <section class="band" aria-label="Hardware">
+    <div class="blabel"><h2>Hardware</h2><p>Three ESP32 towers and the car. LEDs mirror the serving and target cells.</p></div>
+    <div class="bbody">
+      <div class="towers">
+        <div class="bs" id="bs0"></div><div class="bs" id="bs1"></div><div class="bs" id="bs2"></div>
+      </div>
+      <div class="devwrap">
+        <div id="devs"></div>
+        <div class="manual">
+          <label class="switch"><input type="checkbox" id="manualToggle"> Manual LED test mode</label>
+          <div class="note" id="manualNote">Only available while the simulation is stopped. While on, automatic DQN LED output is paused.</div>
+          <div id="manualRows"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-label="Results">
+    <div class="blabel"><h2>Results</h2><p>What happened in this run, and how the DQN compares with the threshold rule on the same radio samples.</p></div>
+    <div class="bbody results">
+      <div class="logcol">
+        <div class="sub-h first">Handover event log <button class="btn small" id="btnClearLog" style="margin-left:auto">Clear view</button></div>
+        <div class="log" id="log" role="log" aria-live="polite"></div>
+      </div>
+      <div class="cmpcol">
+        <div class="sub-h first">DQN vs threshold, this run <span class="tag est">estimated</span><span class="dim" id="cmpRun"></span></div>
+        <div id="cmpBars"></div>
+        <table class="cmp" id="cmpTable"></table>
+        <div class="sub-h">Offline benchmark <span class="tag est">estimated</span><select id="benchSpeed" class="btn small" style="display:none"></select></div>
+        <div id="bench"></div>
+        <p class="note">Both policies see the same radio samples in a run. The comparison is for the Python model only; it does not show that either method is better until enough runs are collected.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<aside class="drawer" id="drawer" aria-label="Settings">
+  <h2>Settings</h2>
+  <div class="field"><label for="fPort">Car link: serial port or Wi-Fi address</label><input id="fPort" placeholder="/dev/ttyUSB0, COM3, or wifi:192.168.1.40"></div>
+  <div class="field"><label for="fBaud">Baud rate</label><input id="fBaud" type="number" value="115200"></div>
+  <div class="field"><label for="fH0">BS1 ESP32 address</label><input id="fH0" placeholder="e.g. 192.168.1.51"></div>
+  <div class="field"><label for="fH1">BS2 ESP32 address</label><input id="fH1" placeholder="e.g. 192.168.1.52"></div>
+  <div class="field"><label for="fH2">BS3 ESP32 address</label><input id="fH2" placeholder="e.g. 192.168.1.53"></div>
+  <div class="field"><label for="fPol">Active policy (drives LEDs)</label><select id="fPol"></select></div>
+  <div class="field"><label style="display:flex;gap:10px;align-items:center;cursor:pointer"><input id="fRep" type="checkbox" style="width:auto"> Repeatable demo (same run every time)</label><p class="note" style="margin:6px 0 0">Demo mode only. Fixes the random seeds on every Start, so the radio values and handovers repeat. Off: each run differs a little.</p></div>
+  <div class="field"><label style="display:flex;gap:10px;align-items:center;cursor:pointer"><input id="fSmooth" type="checkbox" style="width:auto"> Guided demo (smooth signal)</label><p class="note" style="margin:6px 0 0">Demo mode only. Removes the random shadowing noise from the model signal and holds cell load steady, so the car hands over BS1 to BS2 to BS3 in order, near 600 m and 1200 m. Shown as a clean ideal-channel case, not a measurement.</p></div>
+  <p class="note" id="mapNote"></p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+    <button class="btn primary" id="btnSave">Save</button><button class="btn" id="btnZero">Zero car position</button><button class="btn" id="btnClose">Close</button>
+  </div>
+  <p class="note">Settings can only be changed while the simulation is stopped.</p>
+</aside>
+<div class="toasts" id="toasts" aria-live="assertive"></div>
+<script src="charts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

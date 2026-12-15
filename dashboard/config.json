@@ -1,0 +1,28 @@
+{
+  "serial_port": "wifi:172.27.230.231",
+  "baud": 115200,
+  "track_length_m": 3.0,
+  "time_scale": 7.5,
+  "base_stations": [
+    {
+      "name": "BS1",
+      "host": "172.27.230.169"
+    },
+    {
+      "name": "BS2",
+      "host": "172.27.230.232"
+    },
+    {
+      "name": "BS3",
+      "host": "172.27.230.146"
+    }
+  ],
+  "baseline": {
+    "hyst": 0.0,
+    "ttt": 2
+  },
+  "active_policy": "dqn",
+  "use_ns3_when_available": true,
+  "repeatable_demo": true,
+  "smooth_demo": true
+}

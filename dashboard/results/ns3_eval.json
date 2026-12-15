@@ -1,0 +1,321 @@
+{
+  "note": "ns-3 RSRP trace replayed offline; cell load is the Python estimate",
+  "runs": [
+    {
+      "trace": "/home/aniket/ns-3-dev/v10_1",
+      "policies": {
+        "DQN": {
+          "handovers": 2,
+          "unprepared": 0,
+          "pingpongs": 0,
+          "rlf_steps": 3,
+          "steps": 151,
+          "mean_serving_rsrp_dbm": -88.37,
+          "handover_positions_m": [
+            536,
+            1216
+          ],
+          "final_cell": 3
+        },
+        "Threshold (tuned: 0.0 dB, ttt 2)": {
+          "handovers": 6,
+          "unprepared": 6,
+          "pingpongs": 2,
+          "rlf_steps": 3,
+          "steps": 151,
+          "mean_serving_rsrp_dbm": -88.42,
+          "handover_positions_m": [
+            536,
+            556,
+            606,
+            1226,
+            1256,
+            1316
+          ],
+          "final_cell": 3
+        },
+        "Threshold (standard A3: 3 dB, ttt 3)": {
+          "handovers": 2,
+          "unprepared": 2,
+          "pingpongs": 0,
+          "rlf_steps": 3,
+          "steps": 151,
+          "mean_serving_rsrp_dbm": -88.51,
+          "handover_positions_m": [
+            616,
+            1326
+          ],
+          "final_cell": 3
+        }
+      }
+    },
+    {
+      "trace": "/home/aniket/ns-3-dev/v10_2",
+      "policies": {
+        "DQN": {
+          "handovers": 5,
+          "unprepared": 3,
+          "pingpongs": 1,
+          "rlf_steps": 8,
+          "steps": 151,
+          "mean_serving_rsrp_dbm": -84.29,
+          "handover_positions_m": [
+            816,
+            1306,
+            1316,
+            1626,
+            1646
+          ],
+          "final_cell": 3
+        },
+        "Threshold (tuned: 0.0 dB, ttt 2)": {
+          "handovers": 8,
+          "unprepared": 8,
+          "pingpongs": 2,
+          "rlf_steps": 0,
+          "steps": 151,
+          "mean_serving_rsrp_dbm": -82.36,
+          "handover_positions_m": [
+            826,
+            946,
+            1006,
+            1026,
+            1296,
+            1436,
+            1456,
+            1636
+          ],
+          "final_cell": 1
+        },
+        "Threshold (standard A3: 3 dB, ttt 3)": {
+          "handovers": 3,
+          "unprepared": 3,
+          "pingpongs": 0,
+          "rlf_steps": 0,
+          "steps": 151,
+          "mean_serving_rsrp_dbm": -82.53,
+          "handover_positions_m": [
+            836,
+            1056,
+            1316
+          ],
+          "final_cell": 3
+        }
+      }
+    },
+    {
+      "trace": "/home/aniket/ns-3-dev/v10_3",
+      "policies": {
+        "DQN": {
+          "handovers": 6,
+          "unprepared": 2,
+          "pingpongs": 3,
+          "rlf_steps": 19,
+          "steps": 151,
+          "mean_serving_rsrp_dbm": -92.34,
+          "handover_positions_m": [
+            586,
+            596,
+            726,
+            756,
+            796,
+            1136
+          ],
+          "final_cell": 3
+        },
+        "Threshold (tuned: 0.0 dB, ttt 2)": {
+          "handovers": 6,
+          "unprepared": 6,
+          "pingpongs": 3,
+          "rlf_steps": 14,
+          "steps": 151,
+          "mean_serving_rsrp_dbm": -92.07,
+          "handover_positions_m": [
+            666,
+            716,
+            736,
+            1166,
+            1196,
+            1226
+          ],
+          "final_cell": 3
+        },
+        "Threshold (standard A3: 3 dB, ttt 3)": {
+          "handovers": 2,
+          "unprepared": 2,
+          "pingpongs": 0,
+          "rlf_steps": 16,
+          "steps": 151,
+          "mean_serving_rsrp_dbm": -92.1,
+          "handover_positions_m": [
+            686,
+            1176
+          ],
+          "final_cell": 3
+        }
+      }
+    },
+    {
+      "trace": "/home/aniket/ns-3-dev/v30_1",
+      "policies": {
+        "DQN": {
+          "handovers": 2,
+          "unprepared": 0,
+          "pingpongs": 0,
+          "rlf_steps": 1,
+          "steps": 51,
+          "mean_serving_rsrp_dbm": -89.52,
+          "handover_positions_m": [
+            618,
+            1248
+          ],
+          "final_cell": 3
+        },
+        "Threshold (tuned: 0.0 dB, ttt 2)": {
+          "handovers": 2,
+          "unprepared": 2,
+          "pingpongs": 0,
+          "rlf_steps": 2,
+          "steps": 51,
+          "mean_serving_rsrp_dbm": -90.0,
+          "handover_positions_m": [
+            738,
+            1338
+          ],
+          "final_cell": 3
+        },
+        "Threshold (standard A3: 3 dB, ttt 3)": {
+          "handovers": 2,
+          "unprepared": 2,
+          "pingpongs": 0,
+          "rlf_steps": 5,
+          "steps": 51,
+          "mean_serving_rsrp_dbm": -91.93,
+          "handover_positions_m": [
+            768,
+            1458
+          ],
+          "final_cell": 3
+        }
+      }
+    },
+    {
+      "trace": "/home/aniket/ns-3-dev/v30_2",
+      "policies": {
+        "DQN": {
+          "handovers": 3,
+          "unprepared": 1,
+          "pingpongs": 0,
+          "rlf_steps": 13,
+          "steps": 51,
+          "mean_serving_rsrp_dbm": -92.55,
+          "handover_positions_m": [
+            888,
+            918,
+            1638
+          ],
+          "final_cell": 3
+        },
+        "Threshold (tuned: 0.0 dB, ttt 2)": {
+          "handovers": 3,
+          "unprepared": 3,
+          "pingpongs": 1,
+          "rlf_steps": 0,
+          "steps": 51,
+          "mean_serving_rsrp_dbm": -84.24,
+          "handover_positions_m": [
+            918,
+            1038,
+            1458
+          ],
+          "final_cell": 3
+        },
+        "Threshold (standard A3: 3 dB, ttt 3)": {
+          "handovers": 3,
+          "unprepared": 3,
+          "pingpongs": 0,
+          "rlf_steps": 0,
+          "steps": 51,
+          "mean_serving_rsrp_dbm": -86.8,
+          "handover_positions_m": [
+            948,
+            1098,
+            1548
+          ],
+          "final_cell": 3
+        }
+      }
+    },
+    {
+      "trace": "/home/aniket/ns-3-dev/v30_3",
+      "policies": {
+        "DQN": {
+          "handovers": 2,
+          "unprepared": 0,
+          "pingpongs": 0,
+          "rlf_steps": 1,
+          "steps": 51,
+          "mean_serving_rsrp_dbm": -90.58,
+          "handover_positions_m": [
+            738,
+            1158
+          ],
+          "final_cell": 3
+        },
+        "Threshold (tuned: 0.0 dB, ttt 2)": {
+          "handovers": 2,
+          "unprepared": 2,
+          "pingpongs": 0,
+          "rlf_steps": 3,
+          "steps": 51,
+          "mean_serving_rsrp_dbm": -91.25,
+          "handover_positions_m": [
+            828,
+            1218
+          ],
+          "final_cell": 3
+        },
+        "Threshold (standard A3: 3 dB, ttt 3)": {
+          "handovers": 3,
+          "unprepared": 3,
+          "pingpongs": 0,
+          "rlf_steps": 7,
+          "steps": 51,
+          "mean_serving_rsrp_dbm": -94.0,
+          "handover_positions_m": [
+            858,
+            1248,
+            1338
+          ],
+          "final_cell": 3
+        }
+      }
+    }
+  ],
+  "total": {
+    "DQN": {
+      "handovers": 20,
+      "unprepared": 6,
+      "pingpongs": 4,
+      "rlf_steps": 45,
+      "steps": 606,
+      "mean_serving_rsrp_dbm": -88.98
+    },
+    "Threshold (tuned: 0.0 dB, ttt 2)": {
+      "handovers": 27,
+      "unprepared": 27,
+      "pingpongs": 8,
+      "rlf_steps": 22,
+      "steps": 606,
+      "mean_serving_rsrp_dbm": -87.84
+    },
+    "Threshold (standard A3: 3 dB, ttt 3)": {
+      "handovers": 15,
+      "unprepared": 15,
+      "pingpongs": 0,
+      "rlf_steps": 31,
+      "steps": 606,
+      "mean_serving_rsrp_dbm": -88.52
+    }
+  }
+}
